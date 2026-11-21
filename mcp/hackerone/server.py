@@ -34,6 +34,8 @@ _REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__
 # Load the shared HackerOne client by explicit path — no sys.path mutation, so a
 # same-named module elsewhere on the path can never shadow it or a stdlib import.
 import importlib.util  # noqa: E402
+import utils.transport
+import utils.session
 _H1_PATH = os.path.join(_REPO, "skills", "offensive-osint", "scripts", "h1_reference.py")
 _spec = importlib.util.spec_from_file_location("cbh_h1_reference", _H1_PATH)
 if _spec is None or _spec.loader is None:  # pragma: no cover

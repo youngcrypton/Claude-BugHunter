@@ -367,6 +367,8 @@ def cmd_recon(args: argparse.Namespace) -> int:
     say()
     say(color("[3/4] HTTP probe", "cyan"))
     from concurrent.futures import ThreadPoolExecutor, as_completed
+import utils.transport
+import utils.session
     live = []
     with ThreadPoolExecutor(max_workers=10) as ex:
         futures = {ex.submit(recon_http_probe, h): h for h in resolved}
